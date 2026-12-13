@@ -1,0 +1,6 @@
+{
+  "name": "Hướng Nghiệp",
+  "description": "Ứng dụng tư vấn chọn ngành, chọn trường đại học đơn giản và thân thiện cho học sinh Việt Nam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

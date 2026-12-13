@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tư Vấn Hướng Nghiệp</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            leaf: '#16a34a',
+            leafDark: '#15803d',
+            leafSoft: '#f0fdf4',
+            leafBorder: '#bbf7d0',
+            ink: '#1f2937',
+          },
+          fontFamily: {
+            word: ['"Times New Roman"', 'Times', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Áp dụng phông chữ Times New Roman cho toàn bộ phần tử */
+    *, body, input, textarea, select, button {
+      font-family: "Times New Roman", Times, serif !important;
+    }
+
+    /* Thanh cuộn mảnh, gọn gàng */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f0fdf4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #86efac;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #16a34a;
+    }
+
+    /* Hiệu ứng chấm chờ phản hồi */
+    .dot-flashing {
+      animation: dotPulse 1.2s infinite ease-in-out both;
+    }
+    .dot-flashing:nth-child(1) { animation-delay: -0.3s; }
+    .dot-flashing:nth-child(2) { animation-delay: -0.15s; }
+    @keyframes dotPulse {
+      0%, 80%, 100% { transform: scale(0.75); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-white text-ink min-h-screen flex items-center justify-center p-3 sm:p-6">
+
+  <!-- Khung làm việc chính: Chỉ gồm 2 cột (Form bên trái & Chat bên phải) -->
+  <main class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+    <!-- CỘT TRÁI: Form thông tin định hướng (5 cột) -->
+    <section class="lg:col-span-5 bg-white border border-leafBorder rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+      <div>
+        <h1 class="text-xl font-bold text-leafDark border-b border-leafBorder pb-3 mb-4">
+          Phiếu Thông Tin Định Hướng
+        </h1>
+
+        <form id="orientationForm" class="space-y-3.5">
+          <!-- Môn học thế mạnh -->
+          <div>
+            <label for="subjectsInput" class="block text-base font-bold text-ink mb-1">
+              Môn học thế mạnh
+            </label>
+            <input
+              type="text"
+              id="subjectsInput"
+              placeholder="Ví dụ: Toán, Tin học, Tiếng Anh, Ngữ văn..."
+              class="w-full rounded-xl bg-leafSoft/60 border border-leafBorder px-3.5 py-2 text-base text-ink placeholder:text-gray-400 focus:outline-none focus:border-leaf focus:bg-white transition-colors"
+            />
+          </div>
+
+          <!-- Sở thích / Hoạt động yêu thích -->
+          <div>
+            <label for="interestsInput" class="block text-base font-bold text-ink mb-1">
+              Sở thích / Hoạt động yêu thích
+            </label>
+            <input
+              type="text"
+              id="interestsInput"
+              placeholder="Ví dụ: Vẽ thiết kế, lập trình, đọc sách, kinh doanh..."
+              class="w-full rounded-xl bg-leafSoft/60 border border-leafBorder px-3.5 py-2 text-base text-ink placeholder:text-gray-400 focus:outline-none focus:border-leaf focus:bg-white transition-colors"
+            />
+          </div>
+
+          <!-- Kỹ năng nổi bật -->
+          <div>
+            <label for="skillsInput" class="block text-base font-bold text-ink mb-1">
+              Kỹ năng nổi bật
+            </label>
+            <input
+              type="text"
+              id="skillsInput"
+              placeholder="Ví dụ: Giao tiếp, tư duy logic, làm việc nhóm, viết lách..."
+              class="w-full rounded-xl bg-leafSoft/60 border border-leafBorder px-3.5 py-2 text-base text-ink placeholder:text-gray-400 focus:outline-none focus:border-leaf focus:bg-white transition-colors"
+            />
+          </div>
+
+          <!-- Điều kiện / Mong muốn về ngành học & trường -->
+          <div>
+            <label for="wishesInput" class="block text-base font-bold text-ink mb-1">
+              Điều kiện / Mong muốn về ngành học &amp; trường
+            </label>
+            <textarea
+              id="wishesInput"
+              rows="3"
+              placeholder="Ví dụ: Học phí vừa phải, trường tại TP.HCM/Hà Nội, dễ xin việc sau khi ra trường..."
+              class="w-full rounded-xl bg-leafSoft/60 border border-leafBorder px-3.5 py-2 text-base text-ink placeholder:text-gray-400 focus:outline-none focus:border-leaf focus:bg-white transition-colors resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Thông báo nhắc nhở nhẹ nhàng khi bỏ trống toàn bộ -->
+          <div id="validationBox" class="hidden rounded-xl bg-leafSoft border border-leaf px-3.5 py-2 text-sm text-leafDark">
+            Bạn vui lòng điền ít nhất một thông tin ở trên để mình có cơ sở tư vấn nhé.
+          </div>
+
+          <div class="pt-1">
+            <button
+              type="submit"
+              class="w-full rounded-xl bg-leaf hover:bg-leafDark active:scale-[0.99] text-white font-bold text-base py-2.5 px-4 transition-all cursor-pointer shadow-xs"
+            >
+              Gửi thông tin &amp; Bắt đầu tư vấn
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CỘT PHẢI: Khung chat tư vấn (7 cột) -->
+    <section class="lg:col-span-7 bg-white border border-leafBorder rounded-2xl shadow-sm flex flex-col h-[530px] sm:h-[560px] overflow-hidden">
+      <!-- Thanh tiêu đề khung chat -->
+      <div class="px-5 py-3.5 bg-leafSoft border-b border-leafBorder flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-leaf text-white font-bold text-base flex items-center justify-center shrink-0">
+            TV
+          </div>
+          <h2 class="text-lg font-bold text-leafDark">Tư Vấn Hướng Nghiệp</h2>
+        </div>
+
+        <button
+          type="button"
+          id="resetBtn"
+          class="rounded-xl bg-white hover:bg-leafSoft text-leafDark border border-leafBorder px-3 py-1.5 text-sm font-bold transition-colors cursor-pointer"
+        >
+          Làm mới
+        </button>
+      </div>
+
+      <!-- Khu vực hiển thị hội thoại -->
+      <div id="chatBox" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 bg-white">
+        <div class="flex items-start gap-2.5 max-w-[90%]">
+          <div class="w-7 h-7 rounded-full bg-leafSoft border border-leafBorder text-leafDark font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            TV
+          </div>
+          <div class="bg-leafSoft border border-leafBorder rounded-2xl rounded-tl-sm px-4 py-2.5 text-base text-ink leading-relaxed">
+            Chào bạn, mình là cố vấn hướng nghiệp. Bạn có thể điền vài thông tin ở phiếu bên trái rồi nhấn <strong>“Gửi thông tin &amp; Bắt đầu tư vấn”</strong>, hoặc nhắn trực tiếp điều bạn đang băn khoăn vào ô bên dưới nhé.
+          </div>
+        </div>
+      </div>
+
+      <!-- Khung nhập tin nhắn -->
+      <form id="chatForm" class="p-3.5 bg-leafSoft/60 border-t border-leafBorder flex items-end gap-2.5">
+        <textarea
+          id="chatInput"
+          rows="1"
+          placeholder="Nhập câu hỏi hoặc chia sẻ của bạn..."
+          class="flex-1 rounded-xl bg-white border border-leafBorder px-3.5 py-2 text-base text-ink placeholder:text-gray-400 focus:outline-none focus:border-leaf resize-none max-h-24"
+        ></textarea>
+        <button
+          type="submit"
+          id="sendBtn"
+          class="rounded-xl bg-leaf hover:bg-leafDark text-white font-bold text-base px-4 py-2 transition-colors cursor-pointer shrink-0"
+        >
+          Gửi
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Cơ sở tri thức hướng nghiệp dành cho học sinh lớp 12 tại Việt Nam.
+     * Hoạt động hoàn toàn phía trình duyệt (client-side), không cần backend hay API ngoài.
+     */
+    const CAREER_DOMAINS = [
+      {
+        id: 'tech',
+        name: 'Công nghệ thông tin & Khoa học dữ liệu',
+        keywords: ['tin học', 'tin', 'máy tính', 'lập trình', 'code', 'công nghệ', 'phần mềm', 'dữ liệu', 'toán', 'logic', 'thuật toán', 'game', 'mạng'],
+        majors: 'Khoa học máy tính, Kỹ thuật phần mềm, An toàn thông tin, Trí tuệ nhân tạo & Khoa học dữ liệu',
+        universities: 'ĐH Bách khoa Hà Nội, ĐH Công nghệ (ĐHQGHN), ĐH Bách khoa TP.HCM, ĐH Công nghệ Thông tin (ĐHQG-HCM), ĐH FPT',
+        reason: 'Bạn có nền tảng tư duy logic và sự yêu thích với công nghệ/máy tính, rất hợp với các ngành giải quyết vấn đề bằng kỹ thuật số.',
+        followUps: [
+          'Bạn thích hướng lập trình phát triển ứng dụng/web hay thích phân tích dữ liệu và hệ thống hơn?',
+          'Bạn dự định xét tuyển theo tổ hợp nào (ví dụ A00, A01 hay D07)?'
+        ]
+      },
+      {
+        id: 'engineering',
+        name: 'Kỹ thuật – Cơ khí – Tự động hóa',
+        keywords: ['vật lý', 'lý', 'kỹ thuật', 'cơ khí', 'điện', 'điện tử', 'tự động hóa', 'robot', 'xây dựng', 'ô tô', 'chế tạo', 'sửa chữa'],
+        majors: 'Kỹ thuật điều khiển & Tự động hóa, Kỹ thuật điện – điện tử, Kỹ thuật cơ khí, Kỹ thuật ô tô',
+        universities: 'ĐH Bách khoa Hà Nội, ĐH Bách khoa TP.HCM, ĐH Sư phạm Kỹ thuật TP.HCM, ĐH Giao thông Vận tải',
+        reason: 'Thế mạnh ở môn Vật lý và sự hứng thú với máy móc, nguyên lý vận hành là điểm tựa tốt cho nhóm ngành kỹ thuật ứng dụng.',
+        followUps: [
+          'Bạn thích làm việc thực hành với thiết bị, dây chuyền thực tế hay thiên về thiết kế bản vẽ kỹ thuật?',
+          'Mức học phí và khu vực học tập bạn ưu tiên là ở miền Bắc, miền Trung hay miền Nam?'
+        ]
+      },
+      {
+        id: 'economics',
+        name: 'Kinh tế – Quản trị – Tài chính – Marketing',
+        keywords: ['kinh tế', 'kinh doanh', 'quản trị', 'tài chính', 'kế toán', 'ngân hàng', 'marketing', 'thương mại', 'bán hàng', 'khởi nghiệp', 'tiếng anh', 'anh', 'giao tiếp', 'năng động'],
+        majors: 'Quản trị kinh doanh, Marketing, Tài chính – Ngân hàng, Kinh doanh quốc tế, Thương mại điện tử',
+        universities: 'ĐH Ngoại thương, ĐH Kinh tế Quốc dân, ĐH Kinh tế TP.HCM (UEH), ĐH Thương mại, Học viện Tài chính',
+        reason: 'Sự nhanh nhạy trong giao tiếp, ngoại ngữ hoặc tư duy tính toán giúp bạn dễ thích nghi với môi trường thị trường và quản lý.',
+        followUps: [
+          'Trong kinh doanh, bạn nghiêng về làm việc với con số (tài chính, kế toán) hay làm việc với con người và ý tưởng (marketing, quản trị)?',
+          'Khả năng Tiếng Anh hiện tại của bạn ở mức khá/tốt để học các chương trình liên kết hay chuẩn không?'
+        ]
+      },
+      {
+        id: 'health',
+        name: 'Y – Dược & Chăm sóc sức khỏe',
+        keywords: ['sinh học', 'sinh', 'hóa học', 'hóa', 'y', 'dược', 'bác sĩ', 'điều dưỡng', 'sức khỏe', 'bệnh viện', 'chăm sóc', 'xét nghiệm', 'răng hàm mặt'],
+        majors: 'Y khoa, Dược học, Điều dưỡng, Kỹ thuật xét nghiệm y học, Răng – Hàm – Mặt',
+        universities: 'ĐH Y Hà Nội, ĐH Y Dược TP.HCM, ĐH Y khoa Phạm Ngọc Thạch, ĐH Dược Hà Nội, ĐH Y Dược Cần Thơ',
+        reason: 'Sự cẩn trọng, kiên trì cùng thế mạnh khối B (Toán – Hóa – Sinh) rất phù hợp với lĩnh vực chăm sóc sức khỏe.',
+        followUps: [
+          'Ngành Y thường học 6 năm và áp lực khá cao, bạn đã sẵn sàng cho lộ trình học dài hạn này chưa?',
+          'Ngoài bác sĩ đa khoa, bạn có quan tâm tới ngành Dược hoặc Kỹ thuật y học với thời gian học ngắn hơn không?'
+        ]
+      },
+      {
+        id: 'design',
+        name: 'Thiết kế – Kiến trúc – Nghệ thuật ứng dụng',
+        keywords: ['vẽ', 'thiết kế', 'đồ họa', 'mỹ thuật', 'kiến trúc', 'nội thất', 'thời trang', 'sáng tạo', 'thẩm mỹ', 'chụp ảnh', 'dựng phim', 'đa phương tiện'],
+        majors: 'Thiết kế đồ họa, Truyền thông đa phương tiện, Kiến trúc, Thiết kế nội thất',
+        universities: 'ĐH Kiến trúc Hà Nội, ĐH Kiến trúc TP.HCM, ĐH Mỹ thuật Công nghiệp, Học viện Công nghệ Bưu chính Viễn thông',
+        reason: 'Khả năng cảm nhận thẩm mỹ và niềm yêu thích sáng tạo hình ảnh là lợi thế rõ rệt của nhóm ngành thiết kế.',
+        followUps: [
+          'Bạn đã từng luyện vẽ tay (khối V, H) chưa hay bạn thích thiết kế trên máy tính (đồ họa, UI/UX, truyền thông)?',
+          'Bạn mong muốn học ở trường công lập truyền thống hay các trường thiên về thực hành dự án sáng tạo?'
+        ]
+      },
+      {
+        id: 'language_media',
+        name: 'Ngôn ngữ – Báo chí – Truyền thông – Quan hệ công chúng',
+        keywords: ['ngữ văn', 'văn', 'viết', 'viết lách', 'báo chí', 'truyền thông', 'ngôn ngữ', 'ngoại ngữ', 'dịch', 'du lịch', 'mc', 'thuyết trình', 'sự kiện'],
+        majors: 'Ngôn ngữ Anh/Trung/Nhật/Hàn, Báo chí, Truyền thông đa phương tiện, Quan hệ công chúng (PR)',
+        universities: 'Học viện Báo chí và Tuyên truyền, ĐH Khoa học Xã hội & Nhân văn (Hà Nội & TP.HCM), ĐH Hà Nội',
+        reason: 'Khả năng diễn đạt, viết lách và sử dụng ngôn ngữ linh hoạt giúp bạn tỏa sáng trong các ngành kết nối thông tin và văn hóa.',
+        followUps: [
+          'Bạn thích công việc sáng tạo nội dung/tổ chức sự kiện hay nghiên cứu sâu về biên – phiên dịch ngoại ngữ?',
+          'Bạn có ngại môi trường làm việc cường độ nhanh và thường xuyên di chuyển không?'
+        ]
+      },
+      {
+        id: 'education_law',
+        name: 'Sư phạm – Tâm lý học – Luật – Hành chính',
+        keywords: ['sư phạm', 'giáo viên', 'dạy học', 'luật', 'pháp lý', 'tâm lý', 'lịch sử', 'sử', 'địa lý', 'địa', 'gdcd', 'xã hội', 'lắng nghe', 'tranh biện'],
+        majors: 'Sư phạm Toán/Văn/Anh/Tin, Tâm lý học, Luật kinh tế, Luật dân sự – hình sự',
+        universities: 'ĐH Sư phạm Hà Nội, ĐH Sư phạm TP.HCM, ĐH Luật Hà Nội, ĐH Luật TP.HCM',
+        reason: 'Tư duy chặt chẽ, sự kiên nhẫn và mong muốn đóng góp giá trị bền vững cho cộng đồng rất hợp với Sư phạm hoặc Luật.',
+        followUps: [
+          'Bạn thấy mình hợp với vai trò truyền đạt kiến thức (Sư phạm) hay phân tích quy định, bảo vệ quyền lợi (Luật) hơn?',
+          'Nếu chọn Sư phạm, bạn dự định dạy bậc THCS/THPT hay giáo dục tiểu học/mầm non?'
+        ]
+      }
+    ];
+
+    // Trạng thái hội thoại của người dùng
+    const sessionState = {
+      turnCount: 0,
+      profile: {
+        subjects: '',
+        interests: '',
+        skills: '',
+        wishes: ''
+      },
+      lastMatchedDomainIds: [],
+      askedQuestions: new Set()
+    };
+
+    // Tham chiếu DOM
+    const orientationForm = document.getElementById('orientationForm');
+    const validationBox = document.getElementById('validationBox');
+    const chatBox = document.getElementById('chatBox');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // Tự động giãn chiều cao ô nhập chat
+    chatInput.addEventListener('input', function () {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 96) + 'px';
+    });
+
+    // Nhấn Enter để gửi, Shift+Enter để xuống dòng
+    chatInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        chatForm.dispatchEvent(new Event('submit'));
+      }
+    });
+
+    function scrollToBottom() {
+      chatBox.scrollTo({ top: chatBox.scrollHeight, behavior: 'smooth' });
+    }
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function formatText(text) {
+      const safe = escapeHTML(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      return safe
+        .split(/\n{2,}/)
+        .map(block => `<p>${block.replace(/\n/g, '<br>')}</p>`)
+        .join('');
+    }
+
+    function appendMessage(role, text) {
+      const row = document.createElement('div');
+      if (role === 'user') {
+        row.className = 'flex justify-end';
+        row.innerHTML = `
+          <div class="max-w-[85%] bg-leaf text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-base leading-relaxed shadow-xs">
+            ${formatText(text)}
+          </div>
+        `;
+      } else {
+        row.className = 'flex items-start gap-2.5 max-w-[92%]';
+        row.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-leafSoft border border-leafBorder text-leafDark font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            TV
+          </div>
+          <div class="bg-leafSoft border border-leafBorder rounded-2xl rounded-tl-sm px-4 py-3 text-base text-ink leading-relaxed space-y-2">
+            ${formatText(text)}
+          </div>
+        `;
+      }
+      chatBox.appendChild(row);
+      scrollToBottom();
+    }
+
+    function showTyping() {
+      const el = document.createElement('div');
+      el.id = 'typingRow';
+      el.className = 'flex items-start gap-2.5';
+      el.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-leafSoft border border-leafBorder text-leafDark font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+          TV
+        </div>
+        <div class="bg-leafSoft border border-leafBorder rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5">
+          <span class="dot-flashing w-1.5 h-1.5 rounded-full bg-leaf"></span>
+          <span class="dot-flashing w-1.5 h-1.5 rounded-full bg-leaf"></span>
+          <span class="dot-flashing w-1.5 h-1.5 rounded-full bg-leaf"></span>
+        </div>
+      `;
+      chatBox.appendChild(el);
+      scrollToBottom();
+    }
+
+    function hideTyping() {
+      const el = document.getElementById('typingRow');
+      if (el) el.remove();
+    }
+
+    /**
+     * Hàm phân tích từ khóa và sinh câu trả lời tư vấn tự nhiên:
+     * Bước 1: Tiếp nhận thông tin (Cảm nhận)
+     * Bước 2: Đối chiếu nhóm ngành & trường phù hợp (Suy luận)
+     * Bước 3: Đưa ra gợi ý & đặt 1–2 câu hỏi làm rõ tiếp theo (Hành động)
+     */
+    function generateAdvisorResponse(rawInput, isFromForm = false) {
+      sessionState.turnCount += 1;
+      const combinedText = [
+        rawInput,
+        sessionState.profile.subjects,
+        sessionState.profile.interests,
+        sessionState.profile.skills,
+        sessionState.profile.wishes
+      ].join(' ').toLowerCase();
+
+      // Chấm điểm mức độ khớp từ khóa cho từng nhóm ngành
+      const scored = CAREER_DOMAINS.map(domain => {
+        let score = 0;
+        const matchedWords = [];
+        domain.keywords.forEach(kw => {
+          if (combinedText.includes(kw)) {
+            score += kw.length > 3 ? 2 : 1;
+            matchedWords.push(kw);
+          }
+        });
+        return { domain, score, matchedWords };
+      }).filter(item => item.score > 0)
+        .sort((a, b) => b.score - a.score);
+
+      // Phân tích các điều kiện ràng buộc về trường/khu vực/học phí
+      const notes = [];
+      if (combinedText.includes('học phí') || combinedText.includes('vừa phải') || combinedText.includes('công lập') || combinedText.includes('tiết kiệm')) {
+        notes.push('Với tiêu chí học phí hợp lý, bạn nên ưu tiên các trường đại học công lập tự chủ mức cơ bản hoặc các ngành được Nhà nước hỗ trợ học phí.');
+      }
+      if (combinedText.includes('tp.hcm') || combinedText.includes('hcm') || combinedText.includes('sài gòn') || combinedText.includes('miền nam')) {
+        notes.push('Tại khu vực phía Nam, bạn có thể tham khảo thêm các trường thành viên ĐHQG-HCM hoặc các trường công lập trọng điểm tại TP.HCM.');
+      } else if (combinedText.includes('hà nội') || combinedText.includes('miền bắc')) {
+        notes.push('Tại khu vực Hà Nội, bạn có nhiều lựa chọn từ khối ĐHQGHN, Bách khoa, Kinh tế Quốc dân đến các học viện chuyên ngành.');
+      }
+      if (combinedText.includes('chưa biết') || combinedText.includes('mông lung') || combinedText.includes('phân vân')) {
+        notes.push('Việc chưa chốt được ngay ở lớp 12 là điều rất bình thường; chúng ta sẽ thu hẹp dần từ nhóm ngành rộng rồi mới chọn trường cụ thể.');
+      }
+
+      // Trường hợp chưa bắt được từ khóa ngành cụ thể
+      if (scored.length === 0) {
+        return [
+          'Cảm ơn bạn đã chia sẻ. Hiện tại thông tin vẫn còn khá mở nên mình chưa muốn vội chốt một ngành cụ thể nào kẻo chưa sát với bạn.',
+          'Để mình hiểu rõ hơn về bạn, bạn có thể cho mình biết:\n1. Trên lớp, bạn học đỡ vất vả và tự tin nhất ở môn nào (khối Tự nhiên hay Xã hội/Ngoại ngữ)?\n2. Bạn thích công việc làm việc nhiều với máy móc/số liệu hay giao tiếp với con người hơn?'
+        ].join('\n\n');
+      }
+
+      const topMatches = scored.slice(0, 2);
+      sessionState.lastMatchedDomainIds = topMatches.map(m => m.domain.id);
+
+      // Phần 1: Tóm tắt những gì cố vấn nắm được
+      let opening = '';
+      if (isFromForm) {
+        const highlights = [];
+        if (sessionState.profile.subjects) highlights.push(`thế mạnh môn **${sessionState.profile.subjects}**`);
+        if (sessionState.profile.interests) highlights.push(`sở thích **${sessionState.profile.interests}**`);
+        if (sessionState.profile.skills) highlights.push(`kỹ năng **${sessionState.profile.skills}**`);
+
+        opening = highlights.length > 0
+          ? `Mình đã xem qua phiếu thông tin của bạn. Từ ${highlights.join(', ')}, mình thấy bạn có những nét rất phù hợp với các hướng đi sau:`
+          : 'Mình đã nắm được mong muốn ban đầu của bạn. Dựa trên chia sẻ đó, có một số hướng ngành bạn nên cân nhắc:';
+      } else {
+        opening = 'Dựa trên những gì bạn vừa chia sẻ thêm, bức tranh định hướng của bạn đã rõ nét hơn một chút:';
+      }
+
+      // Phần 2: Đề xuất 1–2 nhóm ngành + trường tiêu biểu
+      const suggestions = topMatches.map((item, idx) => {
+        const d = item.domain;
+        return `**${idx + 1}. Nhóm ngành ${d.name}**\n- *Lý do phù hợp:* ${d.reason}\n- *Ngành tiêu biểu:* ${d.majors}.\n- *Trường tham khảo:* ${d.universities}.`;
+      }).join('\n\n');
+
+      // Phần 3: Lưu ý điều kiện (nếu có) + 1–2 câu hỏi làm rõ tiếp theo
+      const extraNoteText = notes.length > 0 ? notes.join(' ') + '\n\n' : '';
+
+      const candidateQuestions = [];
+      topMatches.forEach(item => {
+        item.domain.followUps.forEach(q => {
+          if (!sessionState.askedQuestions.has(q) && candidateQuestions.length < 2) {
+            candidateQuestions.push(q);
+            sessionState.askedQuestions.add(q);
+          }
+        });
+      });
+
+      if (candidateQuestions.length === 0) {
+        candidateQuestions.push('Trong các nhóm ngành gợi ý ở trên, bạn thấy hứng thú với hướng nào hơn và muốn tìm hiểu sâu về điểm chuẩn hay cơ hội việc làm?');
+      }
+
+      const closingQuestions = `Để mình tư vấn sát hơn nữa, bạn chia sẻ thêm giúp mình nhé:\n${candidateQuestions.map((q, i) => `- ${q}`).join('\n')}`;
+
+      return `${opening}\n\n${suggestions}\n\n${extraNoteText}${closingQuestions}`;
+    }
+
+    function sendInteraction(displayMessage, rawTextForAnalysis, isFromForm = false) {
+      sendBtn.disabled = true;
+      appendMessage('user', displayMessage);
+      showTyping();
+
+      // Tạo độ trễ tự nhiên ngắn (450ms) giống nhịp phản hồi trò chuyện
+      setTimeout(() => {
+        hideTyping();
+        const reply = generateAdvisorResponse(rawTextForAnalysis, isFromForm);
+        appendMessage('advisor', reply);
+        sendBtn.disabled = false;
+        chatInput.focus();
+      }, 450);
+    }
+
+    // Xử lý gửi Form bên trái
+    orientationForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const subjects = document.getElementById('subjectsInput').value.trim();
+      const interests = document.getElementById('interestsInput').value.trim();
+      const skills = document.getElementById('skillsInput').value.trim();
+      const wishes = document.getElementById('wishesInput').value.trim();
+
+      if (!subjects && !interests && !skills && !wishes) {
+        validationBox.classList.remove('hidden');
+        return;
+      }
+      validationBox.classList.add('hidden');
+
+      sessionState.profile = { subjects, interests, skills, wishes };
+      sessionState.askedQuestions.clear();
+
+      const summaryParts = [];
+      if (subjects) summaryParts.push(`- Môn học thế mạnh: ${subjects}`);
+      if (interests) summaryParts.push(`- Sở thích: ${interests}`);
+      if (skills) summaryParts.push(`- Kỹ năng nổi bật: ${skills}`);
+      if (wishes) summaryParts.push(`- Mong muốn/Điều kiện: ${wishes}`);
+
+      const userSummary = summaryParts.join('\n');
+      sendInteraction(userSummary, `${subjects} ${interests} ${skills} ${wishes}`, true);
+    });
+
+    // Xử lý gửi tin nhắn trong khung chat
+    chatForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const msg = chatInput.value.trim();
+      if (!msg) return;
+
+      chatInput.value = '';
+      chatInput.style.height = 'auto';
+      sendInteraction(msg, msg, false);
+    });
+
+    // Nút làm mới cuộc trò chuyện
+    resetBtn.addEventListener('click', function () {
+      sessionState.turnCount = 0;
+      sessionState.lastMatchedDomainIds = [];
+      sessionState.askedQuestions.clear();
+      chatBox.innerHTML = `
+        <div class="flex items-start gap-2.5 max-w-[90%]">
+          <div class="w-7 h-7 rounded-full bg-leafSoft border border-leafBorder text-leafDark font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            TV
+          </div>
+          <div class="bg-leafSoft border border-leafBorder rounded-2xl rounded-tl-sm px-4 py-2.5 text-base text-ink leading-relaxed">
+            Cuộc trò chuyện đã được làm mới. Bạn có thể cập nhật phiếu thông tin bên trái hoặc nhắn điều bạn đang quan tâm nhé.
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

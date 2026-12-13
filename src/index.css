@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-leaf: #16a34a;
+  --color-leaf-dark: #15803d;
+  --color-leaf-soft: #f0fdf4;
+  --color-leaf-border: #bbf7d0;
+  --color-ink: #1f2937;
+  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Thanh cuộn mảnh, gọn gàng */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f0fdf4;
+}
+::-webkit-scrollbar-thumb {
+  background: #86efac;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #16a34a;
+}
+
+/* Hiệu ứng chấm chờ phản hồi */
+.dot-flashing {
+  animation: dotPulse 1.2s infinite ease-in-out both;
+}
+.dot-flashing:nth-child(1) {
+  animation-delay: -0.3s;
+}
+.dot-flashing:nth-child(2) {
+  animation-delay: -0.15s;
+}
+@keyframes dotPulse {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
